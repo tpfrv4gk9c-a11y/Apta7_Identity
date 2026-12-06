@@ -1,0 +1,24 @@
+@model Student
+
+@{
+	ViewData["Title"] = "Студент профилі";
+}
+
+<h1>Студент профилі</h1>
+
+<div class="card" style="max-width: 420px;">
+	<div class="card-body text-center">
+		@if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+		{
+			<img src="@Model.ProfileImagePath" alt="@Model.FirstName @Model.LastName" width="160" height="160" class="rounded-circle object-fit-cover mb-3" />
+		}
+		else
+		{
+			<div class="d-inline-flex rounded-circle bg-secondary text-white justify-content-center align-items-center mb-3" style="width:160px;height:160px;font-size:4rem;">👤</div>
+		}
+		<h2>@Model.FirstName @Model.LastName</h2>
+		<p class="text-muted">@Model.Specialty</p>
+		<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Өзгерту</a>
+		<a asp-action="Index" class="btn btn-secondary">Артқа</a>
+	</div>
+</div>

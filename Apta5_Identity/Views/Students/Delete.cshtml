@@ -1,0 +1,19 @@
+@model Student
+
+@{
+	ViewData["Title"] = "Студентті жою";
+}
+
+<h1>Студентті жою</h1>
+<h3>Бұл студентті жоюға сенімдісіз бе?</h3>
+
+<div class="mb-3">
+	<strong>@Model.FirstName @Model.LastName</strong>
+	<span class="text-muted">(@Model.Specialty)</span>
+</div>
+
+<form asp-action="Delete" method="post">
+	<input type="hidden" asp-for="Id" />
+	<button type="submit" class="btn btn-danger">Жою</button>
+	<a asp-action="Index" class="btn btn-secondary">Болдырмау</a>
+</form>

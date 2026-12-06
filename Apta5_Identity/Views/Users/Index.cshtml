@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Apta5_Identity.Models.ApplicationUser>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Пайдаланушылар тізімі";
+    // Ағымдағы пайдаланушының Admin екенін тексеру
+    var currentUser = await UserManager.GetUserAsync(User);
+    var isAdmin = currentUser != null && await UserManager.IsInRoleAsync(currentUser, "Admin");
+}
+
+<h2>Пайдаланушылар тізімі</h2>
+
+<table class="table table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Аты</th>
+            <th>Тегі</th>
+            @if (isAdmin)
+            {
+                <th>Әрекет (Тек Admin)</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.FirstName</td>
+                <td>@user.LastName</td>
+                @if (isAdmin)
+                {
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@user.Id" method="post" onsubmit="return confirm('Бұл пайдаланушыны жойғыңыз келе ме?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Жою</button>
+                        </form>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
